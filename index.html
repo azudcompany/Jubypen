@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jubypen Mendoza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno y firme, como una institución que lleva años en la plaza.
+   IDEA: tarjetas redondeadas sobre blanco, como un folleto bien impreso; la calle mendocina de acequias y plátanos como portada.
+   PICTURE: una calle arbolada de Mendoza bajo un velo azul noche, con un titular enorme.
+   COLOUR and TYPE: azul noche, azul de la bandera, celeste y grises limpios; Onest en dos pesos, cuerpo grande para leer sin anteojos.
+   LAYOUT: portada a pantalla completa, después bandas separadas por un margen blanco; una sola columna en celular. */
+:root{--bg:#ffffff;--tinta:#0f1218;--suave:#5c6372;--linea:#e2e5eb;--superficie:#f3f4f6;--noche:#112a55;--azul:#2a56c6;--celeste:#8db8f2;
+--r:1.5rem;--rl:2rem;--fs:19px}
+html{font-size:var(--fs);scroll-behavior:smooth;scroll-padding-top:1rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tinta);font:400 1rem/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:500;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h3{font-weight:500;letter-spacing:-.01em;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px;border-radius:.4rem}
+main{padding:.75rem;overflow-x:clip}
+.in{max-width:76rem;margin:0 auto}
+.pad{padding:clamp(3.5rem,7vw,6rem) clamp(1.25rem,4vw,2.5rem)}
+.ojo{display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem;font-weight:500;color:var(--suave)}
+.ojo::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--azul)}
+.osc .ojo{color:rgb(255 255 255/.72)}.osc .ojo::before{background:var(--celeste)}
+.boton{display:inline-flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:.8rem 1.5rem;border-radius:999px;font:500 1rem/1 Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.boton svg{width:1.1rem;height:1.1rem;transition:transform .25s}
+.boton:hover svg{transform:translateX(.3rem)}
+.claro{background:#fff;color:var(--noche)}.claro:hover{background:var(--celeste)}
+.oscuro{background:var(--tinta);color:#fff}.oscuro:hover{background:var(--noche)}
+.vidrio{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--r)}
+
+/* portada */
+.portada{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--rl);background:var(--noche);color:#fff;min-height:calc(100svh - 1.5rem);display:flex;flex-direction:column}
+.portada>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.portada::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(17 42 85/.78) 0%,rgb(17 42 85/.45) 45%,rgb(17 42 85/.9) 100%)}
+header{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;padding:1.4rem clamp(1.25rem,4vw,2.5rem) 0}
+.marca{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;font-weight:600;letter-spacing:.14em;font-size:1.05rem}
+.marca small{font-weight:400;letter-spacing:.02em;font-size:.85rem;opacity:.8}
+nav.menu{display:flex;gap:.25rem 1.5rem;flex-wrap:wrap;margin-inline-start:auto;font-size:.92rem}
+nav.menu a{text-decoration:none;opacity:.88;padding:.5rem 0}nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+.letra{display:flex;gap:.3rem}
+.letra button{min-width:2.6rem;min-height:2.6rem;border-radius:999px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;font:500 .85rem Onest,sans-serif;cursor:pointer}
+.letra button[aria-pressed=true]{background:#fff;color:var(--noche)}
+@media(max-width:820px){nav.menu{order:3;width:100%;margin:0;gap:0 1rem;font-size:.85rem}nav.menu a{padding:.3rem 0}.letra{margin-inline-start:auto}}
+.titulo{padding:clamp(2rem,6vh,4rem) clamp(1.25rem,4vw,2.5rem) 0}
+h1{font-size:clamp(3.2rem,10.5vw,10.5rem);font-weight:500;line-height:.88;letter-spacing:-.045em}
+h1 .p{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .p span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s}
+.listo h1 .p span{transform:none;opacity:1}
+.pie{margin-top:auto;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end;justify-content:space-between;padding:2rem clamp(1.25rem,4vw,2.5rem) clamp(1.5rem,3vw,2.5rem)}
+.bajada{max-width:30rem;font-size:1.15rem;line-height:1.45;color:rgb(255 255 255/.9)}
+.bajada .boton{margin-top:1.25rem}
+.tarjetas{display:flex;gap:1rem;flex-wrap:wrap;align-items:stretch}
+.prox{padding:1.1rem 1.25rem;width:18rem;display:grid;gap:.35rem}
+.prox b{font-weight:500;font-size:1.35rem;line-height:1.15}
+.prox span{font-size:.88rem;color:rgb(255 255 255/.8)}
+.prox .ojo{font-size:.78rem}
+.cifra{padding:1.1rem 1.25rem;width:11rem;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.cifra b{font-size:2.5rem;font-weight:500;line-height:1;letter-spacing:-.03em}
+.cifra span{font-size:.85rem;color:rgb(255 255 255/.8);line-height:1.3}
+@media(max-width:640px){.prox,.cifra{width:100%}.tarjetas{width:100%}}
+
+/* semana */
+.semana{background:var(--superficie);border-radius:var(--rl);margin-top:.75rem}
+.cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:1.5rem 3rem;align-items:end}
+.cabeza h2{margin-top:1rem}.cabeza p{color:var(--suave)}
+@media(max-width:760px){.cabeza{grid-template-columns:minmax(0,1fr)}}
+.filas{list-style:none;margin:3rem 0 0;padding:0;border-bottom:1px solid #d6dae2}
+.filas li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) minmax(0,15rem);gap:.5rem 2rem;align-items:center;padding:1.6rem 0;border-top:1px solid #d6dae2}
+.dia{font-size:.95rem;font-weight:500;color:var(--azul)}
+.dia small{display:block;font-weight:400;color:var(--suave);font-size:.85rem}
+.filas h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em}
+.filas p{color:var(--suave);font-size:.95rem;margin-top:.3rem;max-width:36rem}
+.lugar{font-size:.9rem;line-height:1.4;padding:.65rem 1rem;border:1px solid #d6dae2;border-radius:1rem;background:#fff}
+.lugar b{display:block;font-weight:500}
+.filas li.hoy .dia::after{content:"Hoy";display:inline-block;margin-inline-start:.5rem;padding:.1rem .55rem;border-radius:999px;background:var(--azul);color:#fff;font-size:.75rem;vertical-align:2px}
+@media(max-width:760px){.filas li{grid-template-columns:minmax(0,1fr)}}
+
+/* más que una ronda */
+.mas{background:var(--bg);border-radius:var(--rl);margin-top:-2.5rem;position:relative}
+.mas .grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem;align-items:end}
+.foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--superficie)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.foto:hover img{transform:scale(1.03)}
+.foto figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;padding:.85rem 1rem;color:#fff;border-radius:1rem;background:rgb(17 42 85/.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.foto figcaption b{display:block;font-weight:500;font-size:1.05rem}
+.foto figcaption span{font-size:.85rem;opacity:.88;line-height:1.35;display:block;margin-top:.15rem}
+.mas .grilla .foto:nth-child(2){margin-bottom:2rem}
+@media(max-width:820px){.mas .grilla{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mas .grilla .foto:nth-child(2){margin-bottom:0}.mas .grilla .foto:nth-child(3){grid-column:span 2;aspect-ratio:16/10}}
+@media(max-width:520px){.mas .grilla{grid-template-columns:minmax(0,1fr)}.mas .grilla .foto:nth-child(3){grid-column:auto}.foto{aspect-ratio:4/3}}
+
+/* cifras */
+.osc{background:var(--noche);color:#fff;border-radius:var(--rl);margin-top:.75rem}
+.osc h2{margin-top:1rem}
+dl.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem 2rem;margin:3.5rem 0 0}
+dl.numeros>div{border-top:1px solid rgb(255 255 255/.2);padding-top:1.25rem}
+dl.numeros dd{margin:0}
+dl.numeros .v{font-size:clamp(3rem,6vw,4.5rem);font-weight:500;line-height:1;letter-spacing:-.04em}
+dl.numeros .l{font-size:.92rem;color:rgb(255 255 255/.7);margin-top:.75rem}
+@media(max-width:900px){dl.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* raúl */
+.raul{position:relative;overflow:hidden}
+.fantasma{font-size:clamp(3.4rem,12vw,11rem);font-weight:500;line-height:.92;letter-spacing:-.05em;color:#dfe3ea;user-select:none}
+.fantasma .r{display:flex;justify-content:space-between;gap:1rem}
+.fantasma .t{color:var(--tinta)}
+.escena{position:relative}.raul .carta{position:absolute;left:68%;top:50%;width:min(15rem,30%);transform:translate(-50%,-50%) rotate(6deg);aspect-ratio:3/4;box-shadow:0 30px 60px -30px rgb(17 42 85/.5)}
+.raul .texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);gap:1.5rem 3rem;margin-top:3rem;align-items:start}
+.raul .texto p{color:var(--suave);font-size:1.05rem}.raul .texto strong{color:var(--tinta);font-weight:500}
+@media(max-width:760px){.raul .carta{position:relative;left:auto;top:auto;transform:rotate(4deg);width:min(16rem,70%);margin:2rem auto 0}.raul .texto{grid-template-columns:minmax(0,1fr)}}
+
+/* defendemos */
+.def{background:var(--superficie);border-radius:var(--rl)}
+.cuatro{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.cuatro li{background:#fff;border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.cuatro li:hover{transform:translateY(-.3rem)}
+.cuatro svg{width:2.2rem;height:2.2rem;color:var(--azul);margin-bottom:.6rem}
+.cuatro h3{font-size:1.3rem}.cuatro p{color:var(--suave);font-size:.95rem}
+@media(max-width:1000px){.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cuatro{grid-template-columns:minmax(0,1fr)}}
+
+/* archivo */
+.arch .barra{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem;align-items:center}
+.chip{min-height:2.75rem;padding:.4rem 1.1rem;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--tinta);font:500 .9rem Onest,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.buscar{flex:1 1 15rem;min-height:2.9rem;border-radius:999px;border:1px solid var(--linea);padding:0 1.2rem;font:16px Onest,sans-serif;font-size:.95rem;background:var(--superficie)}
+.lista{list-style:none;margin:1.5rem 0 0;padding:0}
+.lista li{display:grid;grid-template-columns:10rem minmax(0,1fr) auto;gap:.4rem 2rem;padding:1.4rem 0;border-top:1px solid var(--linea);align-items:baseline}
+.lista .f{font-size:.9rem;color:var(--suave)}
+.lista h3{font-size:1.2rem}.lista p{color:var(--suave);font-size:.95rem;margin-top:.2rem;max-width:44rem}
+.lista a{font-size:.88rem;font-weight:500;color:var(--azul);white-space:nowrap}
+.tag{font-size:.78rem;color:var(--suave);border:1px solid var(--linea);border-radius:999px;padding:.1rem .6rem;margin-inline-start:.5rem;white-space:nowrap}
+@media(max-width:700px){.lista li{grid-template-columns:minmax(0,1fr)}}
+.vacio{display:none;padding:1.2rem;border-radius:1rem;background:var(--superficie);margin-top:1rem}
+#mas{margin-top:1.5rem;background:var(--superficie);color:var(--tinta)}#mas:hover{background:var(--linea)}
+.nota{font-size:.8rem;color:var(--suave);margin-top:1.25rem}
+
+/* pie */
+footer.osc{padding:clamp(3rem,6vw,4.5rem) clamp(1.25rem,4vw,2.5rem) 2rem}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem;padding-bottom:3rem;border-bottom:1px solid rgb(255 255 255/.15)}
+.cta p.g{font-size:clamp(2.6rem,6.5vw,5rem);font-weight:500;line-height:.95;letter-spacing:-.04em;margin-top:1rem}
+.cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;padding:3rem 0}
+.cols h4{margin:0 0 1rem;font-size:.85rem;font-weight:500;color:rgb(255 255 255/.55)}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;font-size:.95rem;color:rgb(255 255 255/.85)}
+.cols a{text-decoration:none}.cols a:hover{text-decoration:underline;text-underline-offset:.25em}
+.cols .apagado{color:rgb(255 255 255/.55);font-size:.85rem;display:block}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.base{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between;border-top:1px solid rgb(255 255 255/.15);padding-top:1.75rem;font-size:.85rem;color:rgb(255 255 255/.6)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}h1 .p span{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<section class="portada" id="inicio">
+  <img src="img/calle.jpg" alt="" fetchpriority="high">
+  <header>
+    <a class="marca" href="#inicio">JUBYPEN <small>Mendoza</small></a>
+    <nav class="menu" aria-label="Principal"><a href="#semana">Qué hacemos</a><a href="#ronda">La ronda</a><a href="#defendemos">Lo que defendemos</a><a href="#archivo">Archivo</a><a href="#contacto">Contacto</a></nav>
+    <div class="letra" role="group" aria-label="Tamaño de letra"><button data-fs="19" aria-label="Letra normal">A</button><button data-fs="22" aria-label="Letra grande">A+</button><button data-fs="25" aria-label="Letra muy grande">A++</button></div>
+  </header>
+  <div class="titulo"><h1 aria-label="Nadie se salva solo"><span class="p"><span>Nadie</span></span> <span class="p"><span>se</span></span> <span class="p"><span>salva</span></span> <span class="p"><span>solo</span></span></h1></div>
+  <div class="pie">
+    <div class="bajada">
+      <p>Asociación de Jubiladas, Jubilados, Pensionadas y Pensionados de Mendoza. Defendemos los derechos de las personas mayores desde 2021.</p>
+      <a class="boton claro" href="#contacto">Sumate a Jubypen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tarjetas">
+      <div class="vidrio prox"><span class="ojo">Próxima ronda</span><b id="proxDia">Miércoles, 11 h</b><span>Plaza San Martín, esquina España y Gutiérrez</span></div>
+      <div class="vidrio cifra"><b>+140</b><span>miércoles seguidos en la plaza</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="semana pad" id="semana">
+  <div class="in">
+    <div class="cabeza">
+      <div><span class="ojo">Cada semana</span><h2>Qué hacemos</h2></div>
+      <p>Además de reclamar, nos juntamos a charlar, a ver cine y a hacer radio. Todas las actividades son abiertas: podés venir aunque no seas socia o socio.</p>
+    </div>
+    <ul class="filas" id="filas">
+      <li data-d="3"><div class="dia">Miércoles<small>11 h</small></div><div><h3>La ronda</h3><p>Damos la vuelta a la plaza para hacer visibles nuestros reclamos. El tercer miércoles de cada mes es multisectorial.</p></div><div class="lugar"><b>Plaza San Martín</b>España y Gutiérrez</div></li>
+      <li data-d="5"><div class="dia">Viernes<small>17 h</small></div><div><h3>Tertulias</h3><p>Un invitado, un tema y una charla entre todos. Funcionan como ciclo durante el año.</p></div><div class="lugar"><b>Café de Siempre</b>España 1241</div></li>
+      <li data-d="6"><div class="dia">Sábado<small>12 a 13:30 h</small></div><div><h3>La Cigarra, en la radio</h3><p>Nuestro programa: entrevistas, música, literatura y los mensajes de quienes nos escuchan.</p></div><div class="lugar"><b>Radio La Mosquitera</b>FM 88.1</div></li>
+      <li data-d="0"><div class="dia">Domingo<small>16 h, fecha en redes</small></div><div><h3>Cine Jubypen</h3><p>Vemos una película y después la conversamos. Reservá tu lugar al 261 244-9710.</p></div><div class="lugar"><b>Asociación Ecuménica de Cuyo</b>San Lorenzo 478</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mas pad" aria-labelledby="mas-t">
+  <div class="in">
+    <span class="ojo">Encuentro</span>
+    <h2 id="mas-t" style="margin-top:1rem;max-width:14ch">Más que una ronda</h2>
+    <div class="grilla">
+      <figure class="foto"><img src="img/radio-ia.jpg" alt="Micrófono de radio sobre una mesa con un mate y anotaciones"><figcaption><b>La Cigarra</b><span>Más de 30 programas en 2026, cada sábado al mediodía.</span></figcaption></figure>
+      <figure class="foto"><img src="img/cafe.jpg" alt="Mesa de café con dos tazas, libros y anteojos"><figcaption><b>Tertulias</b><span>Caricias en el alma: charlas con invitados en el Café de Siempre.</span></figcaption></figure>
+      <figure class="foto"><img src="img/cine-ia.jpg" alt="Salón con sillas frente a una pantalla de cine"><figcaption><b>Cine Jubypen</b><span>Una película, un mate y una buena conversación.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="osc pad" aria-labelledby="num-t">
+  <div class="in">
+    <span class="ojo">En números</span>
+    <h2 id="num-t">Una institución que no afloja</h2>
+    <dl class="numeros">
+      <div><dt class="l" style="position:absolute;clip:rect(0 0 0 0)">Año de fundación</dt><dd><div class="v">2021</div><div class="l">Año en que nos organizamos</div></dd></div>
+      <div><dt style="position:absolute;clip:rect(0 0 0 0)">Rondas</dt><dd><div class="v">+140</div><div class="l">Miércoles en la plaza desde febrero de 2024</div></dd></div>
+      <div><dt style="position:absolute;clip:rect(0 0 0 0)">Red federal</dt><dd><div class="v">+40</div><div class="l">Agrupaciones en nuestra red federal</div></dd></div>
+      <div><dt style="position:absolute;clip:rect(0 0 0 0)">Radio</dt><dd><div class="v">33</div><div class="l">Programas de La Cigarra en 2026</div></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="raul pad" id="ronda" aria-labelledby="raul-t">
+  <div class="in">
+    <div class="escena"><h2 id="raul-t" class="fantasma" aria-label="Y si nos unimos"><span class="r"><span>Y si</span><span>nos</span></span><span class="r"><span class="t">unimos</span></span></h2>
+    <figure class="foto carta"><img src="img/ronda.jpg" alt="Ronda de jubilados con la bandera de Jubypen"><figcaption><b>La ronda</b><span>Plaza San Martín, un miércoles</span></figcaption></figure></div>
+    <div class="texto">
+      <span class="ojo">Cómo empezó</span>
+      <p>Con esa frase <strong>Raúl Bonotti</strong>, presidente de Jubypen, convocó a la primera ronda en febrero de 2024. Fue de los que la sostuvieron desde el primer día. En noviembre de 2026, en la ronda 141, lo despedimos con un homenaje. La ronda sigue: cada miércoles a las 11.</p>
+    </div>
+  </div>
+</section>
+
+<section class="def pad" id="defendemos" aria-labelledby="def-t">
+  <div class="in">
+    <div class="cabeza"><div><span class="ojo">Nuestros reclamos</span><h2 id="def-t" style="margin-top:1rem">Lo que defendemos</h2></div><p>Estudiamos cada medida que nos afecta y la llevamos a la plaza, a la Legislatura o a la Justicia.</p></div>
+    <ul class="cuatro">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><h3>Medicamentos</h3><p>Amparo colectivo y cautelar contra el recorte de medicamentos gratuitos del PAMI.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.8c0 2.4-5 1.4-5 3.9 0 1.1 1 1.8 2.5 1.8s2.5-.7 2.5-1.7"/></svg><h3>Haberes que alcancen</h3><p>Una jubilación tiene que cubrir lo básico. Lo reclamamos cada semana.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg><h3>Gas y servicios</h3><p>Defendemos la Zona Fría y una garrafa social accesible para miles de hogares.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg><h3>Lugares de cuidado</h3><p>Acompañamos el abrazo al Hogar Santa Marta, creado para cuidar a personas mayores.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="arch pad" id="archivo" aria-labelledby="arch-t">
+  <div class="in">
+    <div class="cabeza"><div><span class="ojo">Memoria</span><h2 id="arch-t" style="margin-top:1rem">Archivo</h2></div><p>Todo lo que hacemos queda guardado acá y se actualiza cada mes.</p></div>
+    <div class="barra"><div role="group" aria-label="Filtrar" id="chips" style="display:flex;gap:.5rem;flex-wrap:wrap"></div><input class="buscar" id="q" type="search" placeholder="Buscar, por ejemplo: medicamentos" aria-label="Buscar en el archivo"></div>
+    <ul class="lista" id="lista"></ul>
+    <p class="vacio" id="vacio">No encontramos nada con esa palabra. Probá con otra o elegí “Todo”.</p>
+    <button class="boton" id="mas" type="button">Ver todo el archivo</button>
+    <p class="nota">Armado con información pública de prensa y de nuestras redes.</p>
+  </div>
+</section>
+
+<footer class="osc" id="contacto">
+  <div class="in">
+    <div class="cta">
+      <div><span class="ojo">Sumate</span><p class="g">¿Nos vemos<br>el miércoles?</p></div>
+      <a class="boton claro" href="https://wa.me/5492615631110">Escribinos por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="cols">
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/5492615631110">0261 563-1110</a><span class="apagado">Teléfono y WhatsApp</span></li><li>jubypenmza@gmail.com<span class="apagado">Correo</span></li></ul></div>
+      <div><h4>Dónde encontrarnos</h4><ul><li>Plaza San Martín<span class="apagado">Rondas, miércoles 11 h</span></li><li>Café de Siempre, España 1241<span class="apagado">Tertulias, viernes 17 h</span></li><li>FM 88.1, La Mosquitera<span class="apagado">La Cigarra, sábados 12 h</span></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/jubypenmza/">Instagram</a></li><li><a href="https://www.facebook.com/jubipenmza/">Facebook</a></li></ul></div>
+    </div>
+    <div class="base"><span>Jubypen Mendoza, Asociación de Jubiladas/os y Pensionadas/os</span><span>Sitio web creado por AZUD</span></div>
+  </div>
+</footer>
+</main>
+
+<script>
+{
+const root=document.documentElement;
+const btns=[...document.querySelectorAll('.letra button')];
+const setFs=v=>{root.style.setProperty('--fs',v+'px');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs==v));try{localStorage.setItem('jub-fs3',v)}catch(e){}};
+let saved='19';try{saved=localStorage.getItem('jub-fs3')||'19'}catch(e){}
+setFs(saved);btns.forEach(b=>b.addEventListener('click',()=>setFs(b.dataset.fs)));
+
+// titular: una sola entrada al cargar
+const h1s=[...document.querySelectorAll('h1 .p span')];h1s.forEach((s,i)=>s.style.transitionDelay=(150+i*140)+'ms');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('listo')));
+
+// próxima ronda
+const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const now=new Date();let add=(3-now.getDay()+7)%7;if(add===0&&now.getHours()>=13)add=7;
+const d=new Date(now);d.setDate(now.getDate()+add);
+document.getElementById('proxDia').textContent=(add===0?'Hoy':'Miércoles '+d.getDate()+' de '+meses[d.getMonth()])+', 11 h'+((d.getDate()>=15&&d.getDate()<=21)?', multisectorial':'');
+const hoy=document.querySelector(`#filas li[data-d="${now.getDay()}"]`);if(hoy)hoy.classList.add('hoy');
+
+// archivo
+const C={rondas:'Rondas',justicia:'Justicia',campanas:'Campañas',memoria:'Memoria'};
+const items=[
+{f:'2021',c:'memoria',t:'Nace Jubypen',p:'Un grupo de jubiladas y jubilados de Mendoza se organiza para defender los derechos de las personas mayores.'},
+{f:'Febrero de 2024',c:'rondas',t:'Primera ronda en Plaza San Martín',p:'Raúl Bonotti convoca con una frase: “Y si nos unimos”. Desde entonces, cada miércoles a las 11.',u:'https://www.diariouno.com.ar/politica/los-medicos-se-sumaron-la-marcha-los-jubilados-y-fueron-la-sede-del-pami-reclamar-n1546766',s:'Diario Uno'},
+{f:'Diciembre de 2024',c:'justicia',t:'Amparo colectivo contra el PAMI',p:'Vamos a la Justicia Federal para frenar el recorte en la entrega gratuita de medicamentos.',u:'https://ligadelconsorcista.org/jurisprudencia-pami-en-cautelar-se-ordena-suspender-dos-resoluciones-que-afectan-a-adultos-mayores-de-la-provincia-de-mendoza-',s:'el fallo'},
+{f:'26 de diciembre de 2024',c:'justicia',t:'Una cautelar frena el recorte',p:'El Juzgado Federal N° 2 de Mendoza ordena suspender las resoluciones del PAMI que afectaban a las personas mayores.',u:'https://ligadelconsorcista.org/jurisprudencia-pami-en-cautelar-se-ordena-suspender-dos-resoluciones-que-afectan-a-adultos-mayores-de-la-provincia-de-mendoza-',s:'Liga del Consorcista'},
+{f:'2025',c:'campanas',t:'Firmas por los medicamentos gratis',p:'Juntamos firmas para exigir que el PAMI restituya el acceso gratuito a los medicamentos.',u:'https://www.change.org/p/exijamos-que-el-pami-restablezca-los-medicamentos-gratis',s:'Change.org'},
+{f:'Agosto de 2025',c:'justicia',t:'Pedimos imputar a funcionarios del PAMI',p:'Ante el incumplimiento de la cautelar, nuestros abogados piden la imputación por presunta desobediencia judicial.',u:'https://www.losandes.com.ar/politica/justicia-federal-piden-imputar-directivos-del-pami-no-entregar-medicamentos-gratuitos-jubilados-n5959586',s:'Los Andes'},
+{f:'Noviembre de 2025',c:'rondas',t:'90 miércoles y una red federal',p:'Cumplimos 90 rondas y formamos una red federal con más de 40 agrupaciones de jubilados.',u:'https://www.losandes.com.ar/sociedad/los-jubilados-cumplieron-90-marchas-mendoza-que-paso-sus-demandas-iniciales-y-que-siguen-n5970363',s:'Los Andes'},
+{f:'21 de enero de 2026',c:'rondas',t:'Ronda 100: nadie se salva solo',p:'Cien miércoles en la plaza reclamando haberes dignos, medicamentos y derechos básicos.',u:'https://www.sitioandino.com.ar/sociedad/nadie-se-salva-solo-100-rondas-jubilados-mendoza-y-reclamos-que-no-cesan-n5716054',s:'Sitio Andino'},
+{f:'Julio de 2026',c:'campanas',t:'Por la Zona Fría y la garrafa social',p:'En la ronda multisectorial 127 llevamos un petitorio a la Legislatura.',u:'https://www.losandes.com.ar/marcha-jubilados-reclamo-que-mendoza-siga-siendo-zona-fria-y-una-garrafa-social-accesible-n6000307',s:'Los Andes'},
+{f:'Noviembre de 2026',c:'memoria',t:'Ronda 141: homenaje a Raúl Bonotti',p:'Despedimos a nuestro presidente, uno de los impulsores de las rondas. Seguimos rondando.',u:'https://www.instagram.com/jubypenmza/reel/DfZtDOIPXHM/',s:'Instagram'},
+{f:'Noviembre de 2026',c:'campanas',t:'Abrazo al Hogar Santa Marta',p:'Participamos del abrazo en defensa del hogar, creado para cuidar a personas mayores.',u:'https://www.instagram.com/jubypenmza/reel/Dfr5vA6pGF5/',s:'Instagram'}
+].reverse();
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let cat='todo',todo=false;
+const chips=document.getElementById('chips'),lista=document.getElementById('lista'),q=document.getElementById('q'),vacio=document.getElementById('vacio'),mas=document.getElementById('mas');
+chips.innerHTML=[['todo','Todo'],...Object.entries(C)].map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k==='todo'}">${n}</button>`).join('');
+const render=()=>{const s=norm(q.value.trim());
+  const all=items.filter(i=>(cat==='todo'||i.c===cat)&&(!s||norm(i.t+' '+i.p+' '+i.f).includes(s)));
+  const lim=(todo||s||cat!=='todo')?all.length:5;
+  lista.innerHTML=all.slice(0,lim).map(i=>`<li><div class="f">${esc(i.f)}</div><div><h3>${esc(i.t)}<span class="tag">${C[i.c]}</span></h3><p>${esc(i.p)}</p></div>${i.u?`<a href="${esc(i.u)}">Leer en ${esc(i.s)}</a>`:'<span></span>'}</li>`).join('');
+  vacio.style.display=all.length?'none':'block';mas.hidden=all.length<=lim;mas.textContent=`Ver todo el archivo (${all.length})`};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+q.addEventListener('input',render);mas.addEventListener('click',()=>{todo=true;render()});render();
+}
+</script>
+</body>
+</html>
