@@ -47,12 +47,14 @@ main{padding:.75rem;overflow-x:clip}
 header{display:flex;align-items:center;gap:.6rem 1.5rem;flex-wrap:wrap;margin:1rem clamp(.75rem,2.5vw,1.5rem) 0;padding:.55rem .6rem .55rem 1.4rem;background:rgb(255 255 255/.94);color:var(--tinta);border-radius:999px;box-shadow:0 10px 30px -12px rgb(17 42 85/.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .marca{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;font-weight:600;letter-spacing:.14em;font-size:1.05rem}
 .marca{color:var(--noche)}.marca small{font-weight:400;letter-spacing:.02em;font-size:.85rem;color:var(--suave)}
-nav.menu{display:flex;gap:.25rem 1.5rem;flex-wrap:wrap;margin-inline-start:auto;font-size:.92rem}
+nav.menu{display:flex;gap:.25rem clamp(.9rem,1.6vw,1.5rem);flex-wrap:nowrap;margin-inline-start:auto;font-size:.92rem;white-space:nowrap}
+@media(min-width:821px){header{flex-wrap:nowrap}}
+@media(max-width:1180px) and (min-width:821px){.marca small{display:none}nav.menu{font-size:.85rem}.letra button{min-width:2.4rem;min-height:2.4rem}}
 nav.menu a{text-decoration:none;color:var(--tinta);padding:.5rem 0}nav.menu a:hover{color:var(--azul);text-decoration:underline;text-underline-offset:.3em}
 .letra{display:flex;gap:.3rem}
 .letra button{min-width:2.6rem;min-height:2.6rem;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--tinta);font:500 .85rem Onest,sans-serif;cursor:pointer}
 .letra button[aria-pressed=true]{background:var(--noche);border-color:var(--noche);color:#fff}
-@media(max-width:820px){header{border-radius:1.4rem;padding:.7rem .7rem .6rem 1.1rem}.marca small{display:none}.letra button{min-width:2.4rem;min-height:2.4rem}nav.menu{order:3;width:100%;margin:0;gap:0 1rem;font-size:.85rem}nav.menu a{padding:.3rem 0}.letra{margin-inline-start:auto}}
+@media(max-width:820px){header{border-radius:1.4rem;padding:.7rem .7rem .6rem 1.1rem}nav.menu{flex-wrap:wrap;white-space:normal}.marca small{display:none}.letra button{min-width:2.4rem;min-height:2.4rem}nav.menu{order:3;width:100%;margin:0;gap:0 1rem;font-size:.85rem}nav.menu a{padding:.3rem 0}.letra{margin-inline-start:auto}}
 @media(max-width:700px) and (orientation:portrait){.tramo{height:210svh}.portada>.cartel{filter:blur(22px) brightness(.8);transform:scale(1.15)}.portada>video{object-fit:contain;transform-origin:50% 50%}}
 .desliza{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.5);pointer-events:none}
 .desliza i{width:1.7rem;height:2.6rem;border:2px solid rgb(255 255 255/.85);border-radius:1rem;position:relative;box-shadow:0 2px 12px rgb(0 0 0/.25)}
