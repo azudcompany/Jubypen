@@ -15,7 +15,7 @@
    LAYOUT: portada a pantalla completa, después bandas separadas por un margen blanco; una sola columna en celular. */
 :root{--bg:#ffffff;--tinta:#0f1218;--suave:#5c6372;--linea:#e2e5eb;--superficie:#f3f4f6;--noche:#112a55;--azul:#2a56c6;--celeste:#8db8f2;
 --r:1.5rem;--rl:2rem;--fs:19px}
-html{font-size:var(--fs);scroll-behavior:smooth;scroll-padding-top:1rem}
+html{font-size:var(--fs);scroll-behavior:smooth;scroll-padding-top:7rem}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--tinta);font:400 1rem/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -44,17 +44,21 @@ main{padding:.75rem;overflow-x:clip}
 .portada>video{opacity:0;transition:opacity .4s}
 .portada.lista>video{opacity:1}
 .portada::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(17 42 85/0) 70%,rgb(17 42 85/.3) 100%)}
-header{display:flex;align-items:center;gap:.6rem 1.5rem;flex-wrap:wrap;margin:1rem clamp(.75rem,2.5vw,1.5rem) 0;padding:.55rem .6rem .55rem 1.4rem;background:rgb(255 255 255/.94);color:var(--tinta);border-radius:999px;box-shadow:0 10px 30px -12px rgb(17 42 85/.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header{position:fixed;z-index:60;top:1.75rem;left:calc(.75rem + clamp(.75rem,2.5vw,1.5rem));right:calc(.75rem + clamp(.75rem,2.5vw,1.5rem));max-width:76rem;margin:0 auto;display:flex;align-items:center;gap:.6rem 1.5rem;flex-wrap:wrap;padding:.55rem .6rem .55rem 1.4rem;background:rgb(255 255 255/.94);color:var(--tinta);border-radius:999px;box-shadow:0 10px 30px -12px rgb(17 42 85/.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .marca{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;font-weight:600;letter-spacing:.14em;font-size:1.05rem}
 .marca{color:var(--noche)}.marca small{font-weight:400;letter-spacing:.02em;font-size:.85rem;color:var(--suave)}
 nav.menu{display:flex;gap:.25rem clamp(.9rem,1.6vw,1.5rem);flex-wrap:nowrap;margin-inline-start:auto;font-size:.92rem;white-space:nowrap}
 @media(min-width:821px){header{flex-wrap:nowrap}}
+/* la barra no crece con el tamaño de letra, así siempre entra */
+#barra .marca{font-size:18px}#barra .marca small{font-size:15px}#barra nav.menu{font-size:16px;gap:4px clamp(14px,1.6vw,24px)}#barra .letra button{min-width:44px;min-height:44px;font-size:15px}#barra{gap:10px 24px}
+@media(max-width:1180px) and (min-width:821px){#barra .marca small{display:none}#barra nav.menu{font-size:15px}}
+@media(max-width:820px){#barra .marca{font-size:17px}#barra nav.menu{font-size:15px}#barra .letra button{min-width:40px;min-height:40px}}
 @media(max-width:1180px) and (min-width:821px){.marca small{display:none}nav.menu{font-size:.85rem}.letra button{min-width:2.4rem;min-height:2.4rem}}
 nav.menu a{text-decoration:none;color:var(--tinta);padding:.5rem 0}nav.menu a:hover{color:var(--azul);text-decoration:underline;text-underline-offset:.3em}
 .letra{display:flex;gap:.3rem}
 .letra button{min-width:2.6rem;min-height:2.6rem;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--tinta);font:500 .85rem Onest,sans-serif;cursor:pointer}
 .letra button[aria-pressed=true]{background:var(--noche);border-color:var(--noche);color:#fff}
-@media(max-width:820px){header{border-radius:1.4rem;padding:.7rem .7rem .6rem 1.1rem}nav.menu{flex-wrap:wrap;white-space:normal}.marca small{display:none}.letra button{min-width:2.4rem;min-height:2.4rem}nav.menu{order:3;width:100%;margin:0;gap:0 1rem;font-size:.85rem}nav.menu a{padding:.3rem 0}.letra{margin-inline-start:auto}}
+@media(max-width:820px){header{top:1.1rem;left:1.1rem;right:1.1rem;border-radius:1.4rem;padding:.6rem .6rem .5rem 1.1rem}nav.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav.menu::-webkit-scrollbar{display:none}nav.menu a{flex:none}html{scroll-padding-top:8rem}.marca small{display:none}.letra button{min-width:2.4rem;min-height:2.4rem}nav.menu{order:3;width:100%;margin:0;gap:0 1rem;font-size:.85rem}nav.menu a{padding:.3rem 0}.letra{margin-inline-start:auto}}
 @media(max-width:700px) and (orientation:portrait){.tramo{height:210svh}.portada>.cartel{filter:blur(22px) brightness(.8);transform:scale(1.15)}.portada>video{object-fit:contain;transform-origin:50% 50%}}
 .desliza{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;font-size:.85rem;font-weight:500;color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.5);pointer-events:none}
 .desliza i{width:1.7rem;height:2.6rem;border:2px solid rgb(255 255 255/.85);border-radius:1rem;position:relative;box-shadow:0 2px 12px rgb(0 0 0/.25)}
@@ -163,15 +167,15 @@ footer.osc{padding:clamp(3rem,6vw,4.5rem) clamp(1.25rem,4vw,2.5rem) 2rem}
 </head>
 <body>
 <main>
+<header id="barra">
+    <a class="marca" href="#inicio">JUBYPEN <small>Mendoza</small></a>
+    <nav class="menu" aria-label="Principal"><a href="#semana">Qué hacemos</a><a href="#ronda">La ronda</a><a href="#defendemos">Lo que defendemos</a><a href="#archivo">Archivo</a><a href="#contacto">Contacto</a></nav>
+    <div class="letra" role="group" aria-label="Tamaño de letra"><button data-fs="19" aria-label="Letra normal">A</button><button data-fs="22" aria-label="Letra grande">A+</button><button data-fs="25" aria-label="Letra muy grande">A++</button></div>
+</header>
 <div class="tramo" id="tramo">
 <section class="portada" id="inicio" aria-label="Jubilados y jubiladas de Jubypen avanzando con su bandera en la plaza">
   <img class="cartel" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNFxFLTfx99H9YLuUnw1s6yYTc/5261f507-6a22-4850-bba0-0046e5b33aa1.jpg" alt="" fetchpriority="high">
   <video id="vid" muted playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNFxFLTfx99H9YLuUnw1s6yYTc/5261f507-6a22-4850-bba0-0046e5b33aa1.jpg" aria-hidden="true" data-hd="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNFxFLTfx99H9YLuUnw1s6yYTc/e69d2c21-c466-4726-aea1-6ad0ae841dba.mp4" data-movil="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNFxFLTfx99H9YLuUnw1s6yYTc/beee5ea9-858a-4fc5-8a7f-a15ffa146888.mp4"></video>
-  <header>
-    <a class="marca" href="#inicio">JUBYPEN <small>Mendoza</small></a>
-    <nav class="menu" aria-label="Principal"><a href="#semana">Qué hacemos</a><a href="#ronda">La ronda</a><a href="#defendemos">Lo que defendemos</a><a href="#archivo">Archivo</a><a href="#contacto">Contacto</a></nav>
-    <div class="letra" role="group" aria-label="Tamaño de letra"><button data-fs="19" aria-label="Letra normal">A</button><button data-fs="22" aria-label="Letra grande">A+</button><button data-fs="25" aria-label="Letra muy grande">A++</button></div>
-  </header>
   <div class="desliza" id="desliza" aria-hidden="true"><i></i>Deslizá</div>
 </section>
 </div>
